@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>{{ object.title }}</h2>
+
+  {% if object.image %}
+    <img src="{{ object.image.url }}" class="img-fluid mb-3" alt="{{ object.title }}">
+  {% endif %}
+
+  <p>{{ object.description }}</p>
+  <p><strong>Location:</strong> {{ object.location }}</p>
+  <p><strong>Date:</strong> {{ object.date_event }}</p>
+  <p><strong>Type:</strong> {{ object.get_kind_display }}</p>
+  <p><strong>Status:</strong> {{ object.get_status_display }}</p>
+  <p><strong>Reported by:</strong> {{ object.reporter }}</p>
+
+  <form method="post" action="{% url 'items:item_verify' object.pk %}" style="display:inline">{% csrf_token %}
+    <button class="btn btn-sm btn-success">Mark Verified</button>
+  </form>
+  <form method="post" action="{% url 'items:item_resolve' object.pk %}" style="display:inline">{% csrf_token %}
+    <button class="btn btn-sm btn-danger">Mark Resolved</button>
+  </form>
+
+{% endblock %}

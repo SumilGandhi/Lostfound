@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Reports</h1>
+
+  <div class="mb-3">
+    <a class="btn btn-sm btn-outline-primary" href="?kind=lost">Lost</a>
+    <a class="btn btn-sm btn-outline-primary" href="?kind=found">Found</a>
+    <a class="btn btn-sm btn-outline-secondary" href="/">All</a>
+  </div>
+
+  <div class="list-group">
+    {% for item in items %}
+      <a href="{{ item.get_absolute_url }}" class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">{{ item.title }}</h5>
+          <small>{{ item.created_at|date:'SHORT_DATETIME_FORMAT' }}</small>
+        </div>
+        <p class="mb-1">{{ item.description|truncatechars:120 }}</p>
+        <small>Type: {{ item.get_kind_display }} — Status: {{ item.get_status_display }}</small>
+      </a>
+    {% empty %}
+      <p>No reports yet.</p>
+    {% endfor %}
+  </div>
+
+{% endblock %}
